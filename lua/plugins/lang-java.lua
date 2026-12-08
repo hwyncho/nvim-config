@@ -93,8 +93,18 @@ return {
                 if ok_test then
                     local test_path = test_pkg:get_install_path()
                     local test_jars = vim.fn.glob(test_path .. "/extension/server/*.jar", true, true)
+                    -- Not OSGi bundles: jdtls reports an extension loading error if they are passed as such
+                    local non_bundles = {
+                        "com.microsoft.java.test.runner-jar-with-dependencies.jar",
+                        "jacocoagent.jar",
+                    }
                     for _, jar in ipairs(test_jars) do
-                        table.insert(bundles, jar)
+                        local name = vim.fs.basename(jar)
+                        -- Installing a bundle that jdtls already ships in the same version fails as a duplicate
+                        local shipped_with_jdtls = vim.uv.fs_stat(jdtls_path .. "/plugins/" .. name) ~= nil
+                        if not shipped_with_jdtls and not vim.tbl_contains(non_bundles, name) then
+                            table.insert(bundles, jar)
+                        end
                     end
                 end
 
