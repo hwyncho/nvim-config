@@ -37,7 +37,8 @@ return {
                     "kotlin_language_server",
                 },
                 automatic_installation = true,
-                automatic_enable = true,
+                -- nvim-jdtls starts jdtls itself (lang-java.lua); enabling it here too can start a second server
+                automatic_enable = { exclude = { "jdtls" } },
             }
         end,
     },

@@ -46,7 +46,36 @@ return {
                     "kotlin",
                 },
                 automatic_installation = true,
-                handlers = {},
+                handlers = {
+                    -- mason-nvim-dap installs js-debug-adapter but ships no default setup for it
+                    js = function()
+                        local dap = require "dap"
+                        dap.adapters["pwa-node"] = {
+                            type = "server",
+                            host = "localhost",
+                            port = "${port}",
+                            executable = { command = "js-debug-adapter", args = { "${port}" } },
+                        }
+                        for _, filetype in ipairs { "javascript", "typescript" } do
+                            dap.configurations[filetype] = {
+                                {
+                                    type = "pwa-node",
+                                    request = "launch",
+                                    name = "Launch file",
+                                    program = "${file}",
+                                    cwd = "${workspaceFolder}",
+                                },
+                                {
+                                    type = "pwa-node",
+                                    request = "attach",
+                                    name = "Attach to process",
+                                    processId = require("dap.utils").pick_process,
+                                    cwd = "${workspaceFolder}",
+                                },
+                            }
+                        end
+                    end,
+                },
             }
         end,
     },

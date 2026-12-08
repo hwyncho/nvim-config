@@ -19,8 +19,8 @@ return {
                     block = "gbc",
                 },
                 opleader = {
-                    line = "gcc",
-                    block = "gbc",
+                    line = "gc",
+                    block = "gb",
                 },
                 extra = {
                     above = "gcO",

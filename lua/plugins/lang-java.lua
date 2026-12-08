@@ -1,9 +1,55 @@
+-- jdtls bundles that require a newer Java fail to resolve on an older one, and the server exits right after starting.
+-- This applies only to the JVM running jdtls; projects can still target older versions.
+local MIN_JAVA_VERSION = 25
+
+---@param java string
+---@return integer? major version, or nil if `java` cannot be run
+local function java_major_version(java)
+    if vim.fn.executable(java) == 0 then
+        return nil
+    end
+    local result = vim.system({ java, "-version" }, { text = true }):wait()
+    return tonumber(result.stderr:match 'version "(%d+)')
+end
+
+---Find a Java executable that can run jdtls.
+---JAVA_HOME and PATH often point to the JDK a project needs, so fall back to Homebrew's latest JDK.
+---@return string?
+local function find_jdtls_java()
+    local candidates = {}
+    for _, name in ipairs { "JDTLS_JAVA_HOME", "JAVA_HOME" } do
+        if vim.env[name] then
+            table.insert(candidates, vim.env[name] .. "/bin/java")
+        end
+    end
+    vim.list_extend(candidates, {
+        "java",
+        "/opt/homebrew/opt/openjdk/bin/java",
+        "/usr/local/opt/openjdk/bin/java",
+    })
+
+    for _, java in ipairs(candidates) do
+        if (java_major_version(java) or 0) >= MIN_JAVA_VERSION then
+            return java
+        end
+    end
+end
+
 return {
     {
         "mfussenegger/nvim-jdtls",
         ft = "java",
         dependencies = { "mfussenegger/nvim-dap" },
         config = function()
+            local java = find_jdtls_java()
+            if not java then
+                vim.notify(
+                    ("jdtls requires Java %d or newer. Install it or set JDTLS_JAVA_HOME."):format(MIN_JAVA_VERSION),
+                    vim.log.levels.WARN
+                )
+                return
+            end
+
             local function setup_jdtls()
                 local jdtls = require "jdtls"
 
@@ -54,7 +100,7 @@ return {
 
                 local config = {
                     cmd = {
-                        "java",
+                        java,
                         "-Declipse.application=org.eclipse.jdt.ls.core.id1",
                         "-Dosgi.bundles.defaultStartLevel=4",
                         "-Declipse.product=org.eclipse.jdt.ls.core.product",

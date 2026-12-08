@@ -7,7 +7,7 @@ local aug = vim.api.nvim_create_augroup
 -- Briefly highlight after yanking text
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = aug("YankHighlight", { clear = true }),
-    callback = function() vim.highlight.on_yank() end,
+    callback = function() vim.hl.on_yank() end,
 })
 
 -- ============================================================================
@@ -21,15 +21,6 @@ if not vim.g.vscode then
         callback = function()
             vim.opt_local.wrap = true -- Enable soft wrapping for long lines
             vim.opt_local.linebreak = true -- Wrap at word boundaries
-        end,
-    })
-
-    -- Stop yamlls LSP server for Helm templates (prevent conflicts)
-    vim.api.nvim_create_autocmd("FileType", {
-        group = aug("HelmAndYamlls", { clear = true }),
-        pattern = "helm",
-        callback = function()
-            vim.defer_fn(function() vim.lsp.enable("yamlls", false) end, 100)
         end,
     })
 
