@@ -7,12 +7,12 @@ A production-ready Neovim configuration for full-stack developers. This setup pr
 ## Features
 
 - **Plugin Manager**: [lazy.nvim](https://github.com/folke/lazy.nvim) with lazy loading for fast startup
-- **Theme**: [Dracula](https://github.com/dracula/vim) (default), [Catppuccin](https://github.com/catppuccin/nvim) (Frappe variant)
-- **LSP Support**: 15 language servers with auto-installation via Mason
+- **Theme**: [Dracula](https://github.com/dracula/vim) (default), [Catppuccin](https://github.com/catppuccin/nvim) (Macchiato variant)
+- **LSP Support**: 17 language servers with auto-installation via Mason
 - **Autocompletion**: nvim-cmp with LSP, buffer, path, and snippet sources
 - **Formatting**: conform.nvim with format-on-save
 - **Linting**: nvim-lint with automatic linting on save
-- **Debugging**: DAP support for Python, Go, and JavaScript
+- **Debugging**: DAP support for Python, Go, JavaScript/TypeScript, Java, and Kotlin
 - **Git Integration**: gitsigns, vim-fugitive, and lazygit
 - **AI Integration**: Claude Code support via claudecode.nvim
 - **Dual Environment**: Works in both pure Neovim and VSCode Neovim extension
@@ -37,6 +37,7 @@ A production-ready Neovim configuration for full-stack developers. This setup pr
 | Go       | `go` (gopls, gofumpt, goimports installed via Mason)        |
 | Python   | `python3` (basedpyright, ruff, debugpy installed via Mason) |
 | Lua      | None (lua_ls installed via Mason)                           |
+| Java     | JDK >= 25 to run jdtls (jdtls installed via Mason)          |
 
 ### Other Tools
 
@@ -48,7 +49,7 @@ A production-ready Neovim configuration for full-stack developers. This setup pr
 
 ### External Tools
 
-Formatters and linters require manual installation. See [docs/external-tools.md](./docs/external-tools.md) for the full list and installation instructions.
+Most formatters and linters are installed automatically via Mason; only `jq` and `dotenv-linter` require manual installation. See [docs/external-tools.md](./docs/external-tools.md) for the full list and installation instructions.
 
 ## Installation
 
@@ -61,7 +62,7 @@ Formatters and linters require manual installation. See [docs/external-tools.md]
 2. **Clone this repository**:
 
    ```bash
-   git clone https://github.com/hwyncho/neovim-settings.git ~/.config/nvim
+   git clone https://github.com/hwyncho/nvim-config.git ~/.config/nvim
    ```
 
 3. **Start Neovim**:
@@ -103,7 +104,7 @@ See [docs/key-bindings.md](./docs/key-bindings.md) for the complete list of key 
 
 ## Supported Languages
 
-Lua, Python, Go, TypeScript/JavaScript, HTML, CSS, JSON, YAML, Markdown, Shell, Dockerfile, and Docker Compose.
+Lua, Python, Go, TypeScript/JavaScript, HTML, CSS, JSON, YAML, Markdown, Shell, Dockerfile, Docker Compose, Java, and Kotlin.
 
 See [docs/supported-languages.md](./docs/supported-languages.md) for detailed information about LSP, formatters, linters, and debuggers for each language.
 

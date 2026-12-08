@@ -32,6 +32,7 @@ This is a Neovim configuration project for full-stack developers. It uses:
 │   │   ├── linting.lua      # Code linting
 │   │   ├── treesitter.lua   # Syntax parsing
 │   │   ├── debugging.lua    # DAP debugging
+│   │   ├── lang-java.lua    # Java (nvim-jdtls)
 │   │   ├── terminal.lua     # Terminal
 │   │   ├── ai.lua           # AI/Claude integration
 │   │   └── private.lua      # Private plugins (gitignored)

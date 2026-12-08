@@ -4,22 +4,22 @@ This document provides detailed information about language support in this Neovi
 
 ## Overview
 
-| Language              | LSP                             | Formatter            | Linter        | Debugger |
-| --------------------- | ------------------------------- | -------------------- | ------------- | -------- |
-| Lua                   | lua_ls                          | stylua               | -             | -        |
-| Python                | basedpyright, ruff              | ruff / black + isort | ruff          | debugpy  |
-| Go                    | gopls                           | gofumpt, goimports   | golangci-lint | delve    |
-| TypeScript/JavaScript | ts_ls                           | prettier / biome     | eslint_d      | js-debug |
-| HTML                  | html, emmet_ls                  | prettier             | -             | -        |
-| CSS                   | cssls                           | prettier             | stylelint     | -        |
-| JSON                  | jsonls                          | prettier / biome     | jq            | -        |
-| YAML                  | yamlls, helm_ls                 | prettier             | yamllint      | -        |
-| Markdown              | marksman                        | prettier             | markdownlint  | -        |
-| Shell                 | bashls                          | shfmt                | shellcheck    | -        |
-| Dockerfile            | dockerls                        | -                    | hadolint      | -        |
-| Java                  | jdtls (nvim-jdtls)              | google-java-format   | -             | java-debug-adapter |
-| Kotlin                | kotlin_language_server          | ktlint               | ktlint        | kotlin-debug-adapter |
-| Docker Compose        | docker_compose_language_service | -                    | -             | -        |
+| Language              | LSP                             | Formatter            | Linter            | Debugger             |
+| --------------------- | ------------------------------- | -------------------- | ----------------- | -------------------- |
+| Lua                   | lua_ls                          | stylua               | -                 | -                    |
+| Python                | basedpyright, ruff              | ruff / black + isort | ruff              | debugpy              |
+| Go                    | gopls                           | gofumpt, goimports   | golangci-lint     | delve                |
+| TypeScript/JavaScript | ts_ls                           | prettier / biome     | eslint_d          | js-debug             |
+| HTML                  | html, emmet_ls                  | prettier             | -                 | -                    |
+| CSS                   | cssls                           | prettier             | stylelint         | -                    |
+| JSON                  | jsonls                          | prettier / biome     | jq                | -                    |
+| YAML                  | yamlls, helm_ls                 | prettier             | yamllint          | -                    |
+| Markdown              | marksman                        | prettier             | markdownlint-cli2 | -                    |
+| Shell                 | bashls                          | shfmt                | shellcheck        | -                    |
+| Dockerfile            | dockerls                        | -                    | hadolint          | -                    |
+| Java                  | jdtls (nvim-jdtls)              | google-java-format   | -                 | java-debug-adapter   |
+| Kotlin                | kotlin_language_server          | ktlint               | ktlint            | kotlin-debug-adapter |
+| Docker Compose        | docker_compose_language_service | -                    | -                 | -                    |
 
 ## Language Details
 
@@ -48,9 +48,9 @@ This document provides detailed information about language support in this Neovi
 ### TypeScript/JavaScript
 
 - **LSP**: [ts_ls](https://github.com/microsoft/TypeScript) - TypeScript Language Server
-- **Formatter**: biome (preferred) or prettier/prettierd (fallback)
-- **Linter**: [eslint_d](https://github.com/mantoni/eslint_d.js) - Faster ESLint daemon
-- **Debugger**: [js-debug](https://github.com/microsoft/vscode-js-debug) via Mason
+- **Formatter**: biome (preferred) or prettier/prettierd (fallback), including JSX/TSX
+- **Linter**: [eslint_d](https://github.com/mantoni/eslint_d.js) - Faster ESLint daemon, including JSX/TSX
+- **Debugger**: [js-debug](https://github.com/microsoft/vscode-js-debug) via Mason - launch the current file with Node.js or attach to a running Node.js process (JavaScript and TypeScript files)
 - **Config**: Inlay hints for return types enabled
 
 ### HTML
@@ -84,7 +84,7 @@ This document provides detailed information about language support in this Neovi
 
 - **LSP**: [marksman](https://github.com/artempyanykh/marksman) - Markdown Language Server
 - **Formatter**: prettier/prettierd or mdformat
-- **Linter**: [markdownlint](https://github.com/DavidAnson/markdownlint)
+- **Linter**: [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2)
 
 ### Shell (Bash)
 
@@ -107,6 +107,7 @@ This document provides detailed information about language support in this Neovi
 - **Formatter**: [google-java-format](https://github.com/google/google-java-format) (preferred), jdtls built-in (fallback)
 - **Debugger**: [java-debug-adapter](https://github.com/microsoft/java-debug) + [java-test](https://github.com/microsoft/vscode-java-test) via nvim-jdtls bundles
 - **Config**: Separate plugin file (`lang-java.lua`), per-project workspace directory, OS-specific configuration
+- **Requirement**: JDK 25 or newer to run jdtls (projects can target older versions). The first match among `$JDTLS_JAVA_HOME`, `$JAVA_HOME`, `java` on `PATH`, and Homebrew's `openjdk` is used
 
 ### Kotlin
 
@@ -121,7 +122,7 @@ This document provides detailed information about language support in this Neovi
 
 - Automatically detected via `vim-helm` plugin
 - Uses `helm_ls` with `yamlls` integration
-- YAML LSP disabled for `.tpl` files to avoid conflicts
+- `yamlls` does not attach to Helm templates directly and stays active for regular YAML files
 
 ### .env Files
 

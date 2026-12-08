@@ -7,12 +7,12 @@
 ## 주요 기능
 
 - **플러그인 매니저**: [lazy.nvim](https://github.com/folke/lazy.nvim) - 지연 로딩으로 빠른 시작
-- **테마**: [Dracula](https://github.com/dracula/vim) (기본), [Catppuccin](https://github.com/catppuccin/nvim) (Frappe 변형)
-- **LSP 지원**: Mason을 통한 15개 언어 서버 자동 설치
+- **테마**: [Dracula](https://github.com/dracula/vim) (기본), [Catppuccin](https://github.com/catppuccin/nvim) (Macchiato 변형)
+- **LSP 지원**: Mason을 통한 17개 언어 서버 자동 설치
 - **자동 완성**: nvim-cmp (LSP, 버퍼, 경로, 스니펫 소스)
 - **포매팅**: conform.nvim - 저장 시 자동 포맷
 - **린팅**: nvim-lint - 저장 시 자동 린트
-- **디버깅**: DAP 지원 (Python, Go, JavaScript)
+- **디버깅**: DAP 지원 (Python, Go, JavaScript/TypeScript, Java, Kotlin)
 - **Git 통합**: gitsigns, vim-fugitive, lazygit
 - **AI 통합**: claudecode.nvim을 통한 Claude Code 지원
 - **듀얼 환경**: 순수 Neovim 및 VSCode Neovim 익스텐션 지원
@@ -37,6 +37,7 @@
 | Go     | `go` (gopls, gofumpt, goimports는 Mason으로 설치)        |
 | Python | `python3` (basedpyright, ruff, debugpy는 Mason으로 설치) |
 | Lua    | 없음 (lua_ls는 Mason으로 설치)                           |
+| Java   | jdtls 실행용 JDK >= 25 (jdtls는 Mason으로 설치)          |
 
 ### 기타 도구
 
@@ -48,7 +49,7 @@
 
 ### 외부 도구
 
-포매터와 린터는 수동 설치가 필요합니다. 전체 목록과 설치 방법은 [docs/external-tools.md](./docs/external-tools.md)를 참조하세요.
+대부분의 포매터와 린터는 Mason을 통해 자동 설치되며, `jq`와 `dotenv-linter`만 수동 설치가 필요합니다. 전체 목록과 설치 방법은 [docs/external-tools.md](./docs/external-tools.md)를 참조하세요.
 
 ## 설치
 
@@ -61,7 +62,7 @@
 2. **저장소 클론**:
 
    ```bash
-   git clone https://github.com/hwyncho/neovim-settings.git ~/.config/nvim
+   git clone https://github.com/hwyncho/nvim-config.git ~/.config/nvim
    ```
 
 3. **Neovim 시작**:
@@ -103,7 +104,7 @@
 
 ## 지원 언어
 
-Lua, Python, Go, TypeScript/JavaScript, HTML, CSS, JSON, YAML, Markdown, Shell, Dockerfile, Docker Compose
+Lua, Python, Go, TypeScript/JavaScript, HTML, CSS, JSON, YAML, Markdown, Shell, Dockerfile, Docker Compose, Java, Kotlin
 
 각 언어별 LSP, 포매터, 린터, 디버거에 대한 자세한 정보는 [docs/supported-languages.md](./docs/supported-languages.md)를 참조하세요.
 
