@@ -1,7 +1,8 @@
 return {
     {
         "mfussenegger/nvim-lint",
-        event = { "BufReadPost", "BufNewFile" },
+        -- Loading on BufReadPost would lint the first file before its filetype is detected, so no linter would run
+        event = { "BufReadPre", "BufNewFile" },
         config = function()
             local lint = require "lint"
             lint.linters_by_ft = {
